@@ -2,9 +2,9 @@
   "expo": {
     "name": "MetaAhorro",
     "slug": "MetaAhorro",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
-    "icon": "./assets/icon-ahorro-fff.png",
+    "icon": "./assets/transaccion.png",
     "scheme": "meta-ahorro-app",
     "userInterfaceStyle": "light",
     "splash": {

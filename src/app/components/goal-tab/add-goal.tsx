@@ -2,12 +2,12 @@ import { Text, View, ScrollView, TextInput, TouchableOpacity, StyleSheet, Alert 
 import DropdownComponent from "./dropdown-category";
 import { useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Goal } from "../../../constants/goal";
+import { Goal } from "../../../../constants/goal";
 
-export default function AddGoal({ 
-    onClose, 
-    onSave 
-}: { 
+export default function AddGoal({
+    onClose,
+    onSave
+}: {
     onClose: () => void,
     onSave: (meta: Goal) => void
 }) {
@@ -21,6 +21,9 @@ export default function AddGoal({
     }
 
     const guardarMeta = async () => {
+
+        if (!categoria || !descripcion || !cantidadMeta) return;
+
         try {
             const nuevaMeta: Goal = {
                 id: Date.now().toString(),
@@ -42,7 +45,7 @@ export default function AddGoal({
             setCategoria('')
             setDescripcion('')
             setCantidadMeta(0)
-            Alert.alert('Meta guardada', 'Meta guardada correctamente')
+            // Alert.alert('Meta guardada', 'Meta guardada correctamente')
             onSave(nuevaMeta);
             onClose();
         } catch (error) {
@@ -52,24 +55,24 @@ export default function AddGoal({
 
     return (
         // <ScrollView contentContainerStyle={styles.scrollContainer}>
-            <View style={styles.main}>
-                {/* <Text>Pantalla de carga de nueva meta.</Text> */}
-                <View style={styles.card}>
-                    <Text style={styles.titleAdd}>Agregar nueva meta</Text>
-                    <DropdownComponent enviaCat={valorCategoria} />
-                    <TextInput placeholder="Descripcion" placeholderTextColor="#6d6d6d80" style={styles.textInput} onChangeText={setDescripcion} />
-                    <TextInput placeholder="Cantidad meta" placeholderTextColor="#6d6d6d80" style={styles.textInput} onChangeText={(text) => setCantidadMeta(Number(text))} keyboardType="numeric" />
-                    <View style={{marginTop: 30, flex: 1, width: '100%', justifyContent: 'space-around', alignItems: 'center', flexDirection: 'row'}}>
-                        <TouchableOpacity style={[styles.button, { backgroundColor: '#999999' }]} onPress={onClose}>
-                            <Text style={styles.buttonText}>Cancelar</Text>
-                        </TouchableOpacity>
-                        <TouchableOpacity style={[styles.button, { backgroundColor: '#305CDE' }]} onPress={guardarMeta}>
-                            <Text style={styles.buttonText}>Guardar</Text>
-                        </TouchableOpacity>
-                    </View>
-
+        <View style={styles.main}>
+            {/* <Text>Pantalla de carga de nueva meta.</Text> */}
+            <View style={styles.card}>
+                <Text style={styles.titleAdd}>Agregar nueva meta</Text>
+                <DropdownComponent enviaCat={valorCategoria} />
+                <TextInput placeholder="Descripcion" placeholderTextColor="#6d6d6d80" style={styles.textInput} onChangeText={setDescripcion} />
+                <TextInput placeholder="Cantidad meta" placeholderTextColor="#6d6d6d80" style={styles.textInput} onChangeText={(text) => setCantidadMeta(Number(text))} keyboardType="numeric" />
+                <View style={{ marginTop: 30, flex: 1, width: '100%', justifyContent: 'space-around', alignItems: 'center', flexDirection: 'row' }}>
+                    <TouchableOpacity style={[styles.button, { backgroundColor: '#999999' }]} onPress={onClose}>
+                        <Text style={styles.buttonText}>Cancelar</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={[styles.button, { backgroundColor: '#305CDE' }]} onPress={guardarMeta}>
+                        <Text style={styles.buttonText}>Guardar</Text>
+                    </TouchableOpacity>
                 </View>
+
             </View>
+        </View>
         // </ScrollView>
     )
 }
@@ -91,7 +94,8 @@ export const styles = StyleSheet.create({
         backgroundColor: '#fff',
         borderRadius: 20,
         paddingHorizontal: 20,
-        paddingVertical: 40,
+        paddingVertical: 35,
+        paddingBottom: 70,
         marginTop: 8,
         alignItems: 'center',
         shadowColor: '#000',
@@ -120,6 +124,7 @@ export const styles = StyleSheet.create({
         shadowRadius: 1.41,
         fontSize: 14,
         elevation: 2,
+        color: '#000'
     },
     button: {
         width: '40%',
@@ -133,10 +138,10 @@ export const styles = StyleSheet.create({
         color: '#fff',
         fontSize: 16,
     },
-    titleAdd:{
-        color:'#305CDE',
+    titleAdd: {
+        color: '#305CDE',
         fontSize: 22,
-        fontWeight:'bold',
+        fontWeight: 'bold',
         marginBottom: 15
     }
 })

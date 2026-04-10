@@ -1,5 +1,5 @@
-import { Goal } from "../../../constants/goal";
-import { View, StyleSheet, Text, Image, TouchableOpacity, LayoutAnimation, Pressable, Alert} from "react-native";
+import { Goal } from "../../../../constants/goal";
+import { View, StyleSheet, Text, Image, TouchableOpacity, LayoutAnimation, Pressable, Alert } from "react-native";
 // import { IconCar } from '@tabler/icons-react';
 // import { IconPlus, IconMinus, IconX, IconTrash } from '@tabler/icons-react';
 import AntDesign from '@expo/vector-icons/AntDesign';
@@ -13,13 +13,15 @@ type Props = {
     onAddTransaction: (type: string) => void;
 };
 
-export default function CardGoal({meta, expanded, onPress, onDelete, onAddTransaction}: Props){
+export default function CardGoal({ meta, expanded, onPress, onDelete, onAddTransaction }: Props) {
 
     const CantidadAhorrada = meta.movimientos.reduce((acumulador, actual) => actual.tipo === 'sum' ? acumulador + actual.cantidad : acumulador - actual.cantidad, 0)
 
     const formattedAmount = new Intl.NumberFormat('es-MX', {
         style: 'currency',
         currency: 'MXN',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
     }).format(CantidadAhorrada);
 
     const handlePress = () => {
@@ -37,18 +39,18 @@ export default function CardGoal({meta, expanded, onPress, onDelete, onAddTransa
 
     const showConfirmDialog = () => {
         Alert.alert(
-            'Confirm Action', // Title
-            'Are you sure you want to delete this item?', 
+            'Confirma acción', // Title
+            '¿Deseas eliminar esta meta?',
             [
                 {
-                    text: 'Cancel',
+                    text: 'Cancelar',
                     onPress: () => console.log('Cancel Pressed'),
-                    style: 'cancel', 
+                    style: 'cancel',
                 },
                 {
-                    text: 'Delete',
-                    onPress: () => onDelete, 
-                    style: 'destructive', 
+                    text: 'Eliminar',
+                    onPress: onDelete,
+                    style: 'destructive',
                 },
             ],
             { cancelable: false } // Prevents dismissal by tapping outside the alert box
@@ -58,23 +60,27 @@ export default function CardGoal({meta, expanded, onPress, onDelete, onAddTransa
     const getCategoriaImage = (categoria: string) => {
         switch (categoria) {
             case 'Credito':
-                return require('../../../assets/credito.png');
+                return require('../../../../assets/credito.png');
             case 'Educación':
-                return require('../../../assets/educacion.png');
+                return require('../../../../assets/educacion.png');
             case 'Fondo de emergencia':
-                return require('../../../assets/fondoEmergencia.png');
+                return require('../../../../assets/fondoEmergencia.png');
+            case 'Inversión':
+                return require('../../../../assets/inversion.png');
             case 'Salud':
-                return require('../../../assets/salud.png');
+                return require('../../../../assets/salud.png');
             case 'Tecnología':
-                return require('../../../assets/tecnologia.png');
+                return require('../../../../assets/tecnologia.png');
             case 'Vehículo':
-                return require('../../../assets/vehículo.png');
+                return require('../../../../assets/vehículo.png');
             case 'Viaje':
-                return require('../../../assets/viaje.png');
+                return require('../../../../assets/viaje.png');
             case 'Vivienda':
-                return require('../../../assets/vivienda.png');
+                return require('../../../../assets/vivienda.png');
+            case 'Otro':
+                return require('../../../../assets/otro.png');
             default:
-                return require('../../../assets/favicon.png');
+                return require('../../../../assets/favicon.png');
         }
     };
 
@@ -85,10 +91,10 @@ export default function CardGoal({meta, expanded, onPress, onDelete, onAddTransa
                     <View style={style.iconCard}>
                         <Image style={style.image} source={getCategoriaImage(meta.categoria)} />
                     </View>
-                    <View>
+                    <View style={{ flex: 1 }}>
                         <Text style={style.categoria}>{meta.categoria}</Text>
                         <Text style={style.amount}>{formattedAmount}</Text>
-                        <Text style={style.descrpcion}>{meta.descripcion}</Text>
+                        <Text style={style.descrpcion} numberOfLines={2}>{meta.descripcion}</Text>
                     </View>
                 </View>
 
@@ -99,25 +105,25 @@ export default function CardGoal({meta, expanded, onPress, onDelete, onAddTransa
                                 style={{
                                     borderBottomColor: '#cccccc',
                                     borderBottomWidth: StyleSheet.hairlineWidth,
-                                    marginVertical:10,
+                                    marginVertical: 10,
                                 }}
                             />
                             <View style={{ flexDirection: 'row', display: 'flex', justifyContent: 'space-between' }}>
-                            <TouchableOpacity style={[style.buttonAction, { backgroundColor: 'red' }]} onPress={showConfirmDialog}>
-                                {/* <IconTrash stroke={1.6} style={{ color: '#fff' }} /> */}
-                                <Ionicons name="trash-outline" size={20} color="#fff" />
-                            </TouchableOpacity>
-                            <View style={style.optionsMov}>
-                                <TouchableOpacity style={[style.buttonAction, { backgroundColor: '#FF7B00' }]} onPress={setSub}>
-                                    {/* <IconMinus stroke={2} style={{ color: '#fff' }} /> */}
-                                    <AntDesign name="minus" size={20} color="#fff" />
+                                <TouchableOpacity style={[style.buttonAction, { backgroundColor: 'red' }]} onPress={showConfirmDialog}>
+                                    {/* <IconTrash stroke={1.6} style={{ color: '#fff' }} /> */}
+                                    <Ionicons name="trash-outline" size={20} color="#fff" />
                                 </TouchableOpacity>
-                                <TouchableOpacity style={[style.buttonAction, { backgroundColor: '#00C853' }]} onPress={setSum}>
-                                    {/* <IconPlus stroke={2} style={{ color: '#fff' }} /> */}
-                                    <AntDesign name="plus" size={20} color="#fff" />
-                                </TouchableOpacity>
+                                <View style={style.optionsMov}>
+                                    <TouchableOpacity style={[style.buttonAction, { backgroundColor: '#FF7B00' }]} onPress={setSub}>
+                                        {/* <IconMinus stroke={2} style={{ color: '#fff' }} /> */}
+                                        <AntDesign name="minus" size={20} color="#fff" />
+                                    </TouchableOpacity>
+                                    <TouchableOpacity style={[style.buttonAction, { backgroundColor: '#00C853' }]} onPress={setSum}>
+                                        {/* <IconPlus stroke={2} style={{ color: '#fff' }} /> */}
+                                        <AntDesign name="plus" size={20} color="#fff" />
+                                    </TouchableOpacity>
+                                </View>
                             </View>
-                        </View>
                         </View>
 
 
@@ -132,8 +138,8 @@ const style = StyleSheet.create({
     card: {
         backgroundColor: '#fff',
         borderRadius: 20,
-        padding: 20,
-        marginHorizontal: 30,
+        padding: 10,
+        marginHorizontal: 15,
         marginVertical: 10,
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 2 },
@@ -148,7 +154,7 @@ const style = StyleSheet.create({
     },
 
     iconCard: {
-        width: 50,
+        width: 45,
         marginRight: 15,
         alignItems: 'center',
         justifyContent: 'center',
@@ -158,16 +164,18 @@ const style = StyleSheet.create({
         fontSize: 27,
     },
 
-    categoria:{
+    categoria: {
         color: '#305CDE',
         textTransform: 'uppercase',
         fontWeight: 'bold',
-        fontSize: 19,
+        fontSize: 18,
     },
 
     descrpcion: {
         fontStyle: 'italic',
         fontSize: 14,
+        flexShrink: 1,
+        maxWidth: '96%',
     },
 
     optionsMov: {

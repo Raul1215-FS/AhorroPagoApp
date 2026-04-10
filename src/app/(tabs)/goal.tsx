@@ -1,16 +1,16 @@
-import { Text, View, FlatList, StyleSheet } from "react-native";
+import { Text, View, FlatList, StyleSheet, KeyboardAvoidingView } from "react-native";
 import { useState, useEffect } from "react";
 import { Goal, Movements } from "../../../constants/goal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import CardGoal from "../components/card-goal";
-import TotalCardAmoun from "../components/total-card-amount";
-import FloatingButton from "../components/button-add";
+import CardGoal from "../components/goal-tab/card-goal";
+import TotalCardAmoun from "../components/goal-tab/total-card-amount";
+import FloatingButton from "../components/goal-tab/button-add";
 import { Modal } from "react-native";
-import AddGoal from "../components/add-goal";
-import AddTransaction from "../components/add-transaction";
+import AddGoal from "../components/goal-tab/add-goal";
+import AddTransaction from "../components/goal-tab/add-transaction";
 import { Animated } from "react-native";
 
-export default function goal(){
+export default function goal() {
 
 
     const [metas, setMetas] = useState<Goal[]>([])
@@ -56,7 +56,6 @@ export default function goal(){
 
     // Cargar items desde AsyncStorage al iniciar
     useEffect(() => {
-        console.log("cambio");
         const loadItems = async () => {
             try {
                 const storedMetas = await AsyncStorage.getItem('metas');
@@ -105,7 +104,7 @@ export default function goal(){
     return (
         <View style={{ flex: 1 }}>
             <TotalCardAmoun metas={metas} />
-            <View style={{marginTop: 10, flex:1}}>
+            <View style={{ marginTop: 10, flex: 1 }}>
                 <FlatList
                     data={metas}
                     keyExtractor={(item: Goal) => item.id}
@@ -118,7 +117,7 @@ export default function goal(){
                             }
                             onDelete={() => eliminaMeta(item.id)}
                             onAddTransaction={(type) => onAddTransaction(item.id, type)}
-                            
+
                         />
                     )}
                     contentContainerStyle={styles.flatStyle}
@@ -131,19 +130,25 @@ export default function goal(){
                 animationType="slide"
                 transparent={true}
             >
-                <Animated.View
-                    style={[
-                        styles.modalContainer,
-                        { opacity: fadeAnim }
-                    ]}
+                <KeyboardAvoidingView
+                    style={{ flex: 1 }}
+                    behavior={"height"}
                 >
-                    <View style={styles.modalContent}>
-                        <AddGoal
-                            onClose={() => setModalVisible(false)}
-                            onSave={agregarMeta}
-                        />
-                    </View>
-                </Animated.View>
+                    <Animated.View
+                        style={[
+                            styles.modalContainer,
+                            { opacity: fadeAnim }
+                        ]}
+                    >
+                        <View style={styles.modalContent}>
+                            <AddGoal
+                                onClose={() => setModalVisible(false)}
+                                onSave={agregarMeta}
+                            />
+                        </View>
+                    </Animated.View>
+                </KeyboardAvoidingView>
+
             </Modal>
 
             <AddTransaction isVisible={isModalTransVisible} onClose={onModalTransactionClose} typeTrans={transType} onAdd={(movimiento) => {
